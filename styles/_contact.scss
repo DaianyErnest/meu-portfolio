@@ -1,0 +1,131 @@
+.contact {
+    padding: $section-padding 0;
+    background: white;
+    position: relative;
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-3xl;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    
+    @include desktop {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.contact-info {
+    @include fade-in;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    padding: $spacing-lg;
+    background: $secondary-50;
+    border-radius: $border-radius-lg;
+    margin-bottom: $spacing-md;
+    transition: $transition-normal;
+    border: 1px solid transparent;
+    
+    &:hover {
+        border-color: $primary-200;
+        transform: translateX(10px);
+        
+        .contact-icon {
+            background: $gradient-primary;
+            
+            i {
+                color: white;
+            }
+        }
+    }
+}
+
+.contact-icon {
+    width: 60px;
+    height: 60px;
+    @include flex-center;
+    background: $primary-50;
+    border-radius: $border-radius-lg;
+    transition: $transition-normal;
+    
+    i {
+        font-size: $font-size-xl;
+        color: $primary-500;
+        transition: $transition-normal;
+    }
+}
+
+.contact-details {
+    flex: 1;
+}
+
+.contact-details h4 {
+    @include heading-3;
+    font-size: $font-size-lg;
+    margin-bottom: $spacing-xs;
+    color: $secondary-800;
+}
+
+.contact-details p {
+    @include body-base;
+    color: $secondary-600;
+    margin: 0;
+}
+
+.contact-form {
+    @include fade-in;
+    animation-delay: 0.2s;
+}
+
+.form-group {
+    margin-bottom: $spacing-lg;
+    position: relative;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: $spacing-md;
+    border: 2px solid $secondary-200;
+    border-radius: $border-radius-md;
+    font-family: $font-primary;
+    font-size: $font-size-base;
+    transition: $transition-normal;
+    background: white;
+    
+    &:focus {
+        outline: none;
+        border-color: $primary-500;
+        @include box-shadow('primary');
+        
+        &::placeholder {
+            color: transparent;
+        }
+    }
+    
+    &::placeholder {
+        color: $secondary-400;
+        transition: $transition-normal;
+    }
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: $font-primary;
+}
+
+.contact-form .btn {
+    width: 100%;
+    
+    @include desktop {
+        width: auto;
+    }
+}

@@ -1,0 +1,135 @@
+// ===== PROJECTS SECTION =====
+.projects {
+    padding: $section-padding 0;
+    background: $secondary-50;
+    position: relative;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: $spacing-xl;
+    position: relative;
+    z-index: 2;
+    
+    @include mobile {
+        grid-template-columns: 1fr;
+    }
+}
+
+.project-card {
+    @include card-style;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    
+    &:hover {
+        .project-overlay {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .project-placeholder {
+            transform: scale(1.1);
+        }
+    }
+}
+
+.project-image {
+    height: 200px;
+    background: $gradient-card;
+    @include flex-center;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba($primary-700, 0.9);
+    @include flex-center;
+    opacity: 0;
+    visibility: hidden;
+    transition: $transition-normal;
+}
+
+.project-links {
+    @include flex-center;
+    gap: $spacing-md;
+}
+
+.project-link {
+    width: 50px;
+    height: 50px;
+    @include flex-center;
+    background: white;
+    border-radius: $border-radius-full;
+    color: $primary-600;
+    text-decoration: none;
+    transition: $transition-normal;
+    
+    &:hover {
+        background: $primary-500;
+        color: white;
+        transform: scale(1.1);
+    }
+    
+    i {
+        font-size: $font-size-lg;
+    }
+}
+
+.project-badge {
+    position: absolute;
+    top: $spacing-md;
+    right: $spacing-md;
+    background: $gradient-accent;
+    color: white;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-md;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    @include box-shadow('sm');
+}
+
+.project-placeholder {
+    font-size: $font-size-4xl;
+    color: $primary-400;
+    transition: $transition-normal;
+}
+
+.project-content {
+    padding: $spacing-lg;
+}
+
+.project-content h3 {
+    @include heading-3;
+    margin-bottom: $spacing-sm;
+    color: $secondary-800;
+}
+
+.project-content p {
+    @include body-base;
+    color: $secondary-600;
+    margin-bottom: $spacing-lg;
+    line-height: $line-height-relaxed;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+}
+
+.project-tech span {
+    background: $primary-50;
+    color: $primary-700;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-md;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    border: 1px solid $primary-200;
+}

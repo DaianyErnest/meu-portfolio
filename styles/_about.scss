@@ -1,0 +1,120 @@
+.about {
+    padding: $section-padding 0;
+    background: $secondary-50;
+    position: relative;
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+            radial-gradient(circle at 10% 20%, rgba($primary-100, 0.3) 0%, transparent 50%),
+            radial-gradient(circle at 90% 80%, rgba($primary-200, 0.2) 0%, transparent 50%);
+    }
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: $spacing-3xl;
+    position: relative;
+    z-index: 2;
+}
+
+.section-title {
+    @include heading-2;
+    margin-bottom: $spacing-sm;
+    
+    &::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 4px;
+        background: $gradient-accent;
+        border-radius: 2px;
+        margin: $spacing-md auto 0;
+    }
+}
+
+.section-subtitle {
+    @include body-large;
+    color: $secondary-600;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.about-content {
+    position: relative;
+    z-index: 2;
+}
+
+.about-text {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    
+    p {
+        @include body-large;
+        margin-bottom: $spacing-lg;
+        line-height: $line-height-relaxed;
+        
+        strong {
+            color: $primary-700;
+            font-weight: $font-weight-semibold;
+        }
+    }
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-lg;
+    margin-top: $spacing-2xl;
+    padding: $spacing-xl;
+    
+    @include mobile {
+        grid-template-columns: 1fr;
+        gap: $spacing-md;
+    }
+}
+
+.stat {
+    @include flex-center(column);
+    padding: $spacing-lg;
+    background: white;
+    border-radius: $border-radius-lg;
+    @include box-shadow('md');
+    transition: $transition-normal;
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: $gradient-accent;
+    }
+    
+    &:hover {
+        transform: translateY(-5px);
+        @include box-shadow('lg');
+    }
+}
+
+.stat-number {
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-bold;
+    @include text-gradient;
+    margin-bottom: $spacing-xs;
+}
+
+.stat-label {
+    @include body-base;
+    color: $secondary-600;
+    font-weight: $font-weight-medium;
+}

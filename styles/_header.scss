@@ -1,0 +1,184 @@
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: $header-height;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: $backdrop-blur;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: $z-index-fixed;
+    transition: $transition-normal;
+    
+    &.scrolled {
+        background: rgba(255, 255, 255, 0.98);
+        @include box-shadow('md');
+    }
+}
+
+.nav {
+    @include flex-between;
+    height: 100%;
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+}
+
+.logo {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $primary-700;
+    position: relative;
+    
+    span {
+        @include text-gradient;
+    }
+    
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: $gradient-accent;
+        transition: $transition-normal;
+    }
+    
+    &:hover::after {
+        width: 100%;
+    }
+}
+
+.nav-links {
+    display: none;
+    list-style: none;
+    gap: $spacing-xl;
+    
+    @include desktop {
+        display: flex;
+    }
+}
+
+.nav-link {
+    text-decoration: none;
+    color: $secondary-700;
+    font-weight: $font-weight-medium;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-md;
+    transition: $transition-normal;
+    position: relative;
+    
+    &::before {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: $gradient-accent;
+        transition: $transition-normal;
+        transform: translateX(-50%);
+    }
+    
+    &:hover {
+        color: $primary-600;
+        
+        &::before {
+            width: 100%;
+        }
+    }
+    
+    &.active {
+        color: $primary-600;
+        
+        &::before {
+            width: 100%;
+        }
+    }
+}
+
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    z-index: $z-index-dropdown;
+    
+    @include desktop {
+        display: none;
+    }
+}
+
+.hamburger {
+    width: 24px;
+    height: 2px;
+    background: $primary-600;
+    position: relative;
+    transition: $transition-normal;
+    
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        width: 24px;
+        height: 2px;
+        background: $primary-600;
+        transition: $transition-normal;
+    }
+    
+    &::before {
+        top: -6px;
+    }
+    
+    &::after {
+        bottom: -6px;
+    }
+    
+    .menu-active & {
+        background: transparent;
+        
+        &::before {
+            top: 0;
+            transform: rotate(45deg);
+        }
+        
+        &::after {
+            bottom: 0;
+            transform: rotate(-45deg);
+        }
+    }
+}
+
+@include mobile {
+    .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: $backdrop-blur;
+        padding: $spacing-lg;
+        @include box-shadow('lg');
+        border-top: 1px solid $secondary-200;
+        
+        .nav-link {
+            padding: $spacing-md;
+            text-align: center;
+            font-size: $font-size-lg;
+            
+            &:hover {
+                background: $primary-50;
+            }
+        }
+    }
+}
+
+.header {
+    animation: slideInDown 0.8s ease-out;
+}
